@@ -19,6 +19,7 @@ App web (PWA) de administración del Residencial La Rotonda. Desarrollo por Robe
 - Todo el texto en español. Nunca usar guion largo; usar comas, puntos o paréntesis.
 - Probar antes de publicar y explicar los cambios en lista numerada, con OJO para lo crítico.
 - Cambios en la base de datos: explicar antes de aplicar.
+- Seguridad: un dato dentro de onclick="f(...)" va siempre con jsq(valor), nunca con '${esc(valor)}'. Todo dato en HTML va con esc(). Firma y sello solo con imgOk(). Las rutas de archivos solo usan letras, números, _ . - y / (la base lo exige con ruta_ok).
 
 ## Reglas del negocio
 - Concepto de la cuota: "Cuota mensual", fecha el día 1 y límite el 10.

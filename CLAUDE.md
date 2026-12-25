@@ -23,6 +23,7 @@ App web (PWA) de administración del Residencial La Rotonda. Desarrollo por Robe
 - Librerías externas: cada una lleva su huella SRI (integrity, o la tabla SRI de loadScript). Un dominio nuevo (librería, API, imágenes) hay que agregarlo también a la política CSP del <meta> al inicio de index.html, si no el navegador lo bloquea.
 - Claves: toda clave nueva pasa por la función usuarios (validarClave: 8 o más, letras y números, no común, no filtrada). Usuario creado o con clave puesta por un admin queda con cambiar_clave y la cambia al entrar.
 - Sesión: se cierra sola por inactividad según el rol (INACT_MIN: oficina 60 min, garita 12 h, residentes 30 días). Salir borra todo lo lr_* del teléfono.
+- Entrada: mensaje de error siempre genérico ("Usuario o clave incorrectos"), sin decir si el usuario existe. Freno local tras 5 fallos (lr_fallos) además del límite de Supabase. Usuario válido: USUARIO_OK (letras, números, . _ - o un correo).
 
 ## Reglas del negocio
 - Concepto de la cuota: "Cuota mensual", fecha el día 1 y límite el 10.

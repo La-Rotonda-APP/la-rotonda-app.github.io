@@ -20,10 +20,11 @@ App web (PWA) de administración del Residencial La Rotonda. Desarrollo por Robe
 - Probar antes de publicar y explicar los cambios en lista numerada, con OJO para lo crítico.
 - Cambios en la base de datos: explicar antes de aplicar.
 - Seguridad: un dato dentro de onclick="f(...)" va siempre con jsq(valor), nunca con '${esc(valor)}'. Todo dato en HTML va con esc(). Firma y sello solo con imgOk(). Las rutas de archivos solo usan letras, números, _ . - y / (la base lo exige con ruta_ok).
-- Librerías externas: cada una lleva su huella SRI (integrity, o la tabla SRI de loadScript). Un dominio nuevo (librería, API, imágenes) hay que agregarlo también a la política CSP del <meta> al inicio de index.html, si no el navegador lo bloquea.
+- Librerías externas: cada una lleva su huella SRI (integrity, o la tabla SRI de loadScript). Un dominio nuevo (librería, API, imágenes) hay que agregarlo también a la política CSP del <meta> al inicio de index.html, si no el navegador lo bloquea. Única excepción a SRI: Turnstile de Cloudflare (challenges.cloudflare.com), que Cloudflare actualiza seguido.
 - Claves: toda clave nueva pasa por la función usuarios (validarClave: 8 o más, letras y números, no común, no filtrada). Usuario creado o con clave puesta por un admin queda con cambiar_clave y la cambia al entrar. Al cambiar la propia clave, la actual se verifica en la base con verifica_clave (5 fallos cada 15 min, tabla intentos_clave).
 - Sesión: se cierra sola por inactividad según el rol (INACT_MIN: oficina 60 min, garita 12 h, residentes 30 días). Salir borra todo lo lr_* del teléfono.
 - Entrada: mensaje de error siempre genérico ("Usuario o clave incorrectos"), sin decir si el usuario existe. Freno local tras 5 fallos (lr_fallos) además del límite de Supabase. Usuario válido: USUARIO_OK (letras, números, . _ - o un correo).
+- CAPTCHA: Cloudflare Turnstile en la entrada (CAP_KEY, iniciarCaptcha, capOpt, capReset). La clave secreta vive solo en Supabase (Auth, Attack Protection). Si se activa el CAPTCHA en Supabase, toda entrada con clave debe llevar captchaToken.
 
 ## Reglas del negocio
 - Concepto de la cuota: "Cuota mensual", fecha el día 1 y límite el 10.

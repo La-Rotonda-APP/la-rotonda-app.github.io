@@ -32,7 +32,7 @@ App web (PWA) de administración del Residencial La Rotonda. Desarrollo por Robe
 - Deuda anterior a 2026: cargo "Deuda histórica" al 31/12/2025, nota que empieza con "Histórico" (no genera mora).
 - Recibos de la administración anterior: origen "Histórico", número H-; bajan la deuda pero no suman a la caja.
 - Los pagos se aplican a la deuda más vieja primero.
-- Un recibo emitido no se cambia en montos, casa, fechas ni conceptos: se anula y se emite otro. Solo admin y superadmin anulan, y lo anulado no vuelve atrás (lo impide el trigger "protege" en ingresos y gastos).
+- Un recibo emitido no se cambia en montos, casa, fechas ni conceptos: se anula y se emite otro. Solo admin y superadmin anulan, y lo anulado no vuelve atrás (lo impide el trigger "protege" en ingresos y gastos). Anular exige un motivo de 5 caracteres o más (columna anulado_motivo en ingresos, gastos y transferencias; lo exige el trigger "motivo_anulacion"), y se muestra en las listas y en el PDF.
 - Un cargo con pagos aplicados no se borra ni cambia de monto, casa, período o fecha (trigger "protege" en cargos).
 - El estado de una factura (Pendiente, Parcial, Pagada) lo calcula la base según sus pagos vivos.
 - Una cuenta con movimientos no se borra; se marca inactiva.
